@@ -1,0 +1,178 @@
+/*
+Theme Name: SCPC Platform
+Template: ipsum
+Version: 1.2.0
+Text Domain: scpc-platform
+*/
+
+:root {
+  color-scheme: dark;
+  --scpc-bg: #0c1422;
+  --scpc-surface: #152236;
+  --scpc-line: #31415b;
+  --scpc-text: #edf3fb;
+  --scpc-muted: #bac8db;
+  --scpc-blue: #4f7cc4;
+  --scpc-blue-light: #a9cbff;
+  --scpc-yellow: #ffc641;
+  --scpc-red: #cf4536;
+  --scpc-pill: 999px;
+}
+
+.wp-site-blocks > .wp-block-template-part:has(.scpc-header) {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  margin: 0;
+  background: linear-gradient(var(--scpc-bg) 65%, transparent);
+}
+
+.admin-bar .wp-site-blocks > .wp-block-template-part:has(.scpc-header) {
+  top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.scpc-header {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  min-block-size: 5.25rem;
+  padding: .6rem clamp(1rem, 4vw, 3rem);
+}
+
+.scpc-header .wp-block-site-title {
+  justify-self: start;
+  margin: 0;
+  direction: ltr;
+  font: 650 .9rem/1.5 system-ui, sans-serif;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+
+.scpc-header .wp-block-site-title a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--scpc-text);
+  text-decoration: none;
+}
+
+.scpc-header .wp-block-site-title a::before {
+  content: "";
+  inline-size: .25rem;
+  block-size: 1rem;
+  border-radius: var(--scpc-pill);
+  background: linear-gradient(to bottom, var(--scpc-blue) 33.33%, var(--scpc-yellow) 33.33% 66.66%, var(--scpc-red) 66.66%);
+}
+
+.scpc-header .wp-block-site-title a:hover {
+  color: var(--scpc-yellow);
+}
+
+.scpc-header .scpc-nav {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: .25rem;
+  border: 1px solid var(--scpc-line);
+  border-radius: var(--scpc-pill);
+  background: var(--scpc-surface);
+  box-shadow: 0 .5rem 1.5rem #050b1666;
+}
+
+.scpc-header .scpc-nav .wp-block-navigation__container {
+  justify-content: center;
+  gap: .15rem;
+}
+
+.scpc-header .scpc-nav .wp-block-navigation-item__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.5rem;
+  padding-inline: clamp(.65rem, 2vw, 1rem);
+  border-radius: var(--scpc-pill);
+  color: var(--scpc-muted);
+  font: 550 .9rem/1.35 system-ui, "Geeza Pro", Tahoma, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.scpc-header .scpc-nav .wp-block-navigation-item__content:hover {
+  background: #213550;
+  color: var(--scpc-text);
+}
+
+.scpc-header .scpc-nav .wp-block-navigation-item__content[aria-current="page"] {
+  background: #223a60;
+  color: var(--scpc-blue-light);
+}
+
+.wp-site-blocks .wp-element-button,
+.wp-site-blocks .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.95rem;
+  padding: .55rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--scpc-pill);
+  font-weight: 650;
+}
+
+.wp-site-blocks .wp-block-button.is-style-outline .wp-block-button__link {
+  border-color: var(--scpc-line);
+  background: transparent;
+  color: var(--scpc-text);
+}
+
+.wp-site-blocks .wp-block-button.is-style-outline .wp-block-button__link:hover {
+  border-color: var(--scpc-yellow);
+  background: var(--scpc-surface);
+  color: var(--scpc-yellow);
+}
+
+.scpc-header a:focus-visible,
+.wp-site-blocks .wp-element-button:focus-visible,
+.wp-site-blocks .wp-block-button__link:focus-visible {
+  outline: 2px solid var(--scpc-yellow);
+  outline-offset: 3px;
+}
+
+.wp-site-blocks .wp-block-post-featured-image img {
+  box-sizing: border-box;
+  border: 1px solid var(--scpc-line);
+  border-radius: 1.25rem;
+}
+
+@media (max-width: 620px) {
+  .scpc-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-block-size: 4.25rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .scpc-header {
+    justify-content: center;
+  }
+
+  .scpc-header .wp-block-site-title {
+    inline-size: 100%;
+    text-align: center;
+  }
+
+  .scpc-header .scpc-nav .wp-block-navigation-item__content {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scpc-header a,
+  .wp-site-blocks .wp-block-button__link {
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+}

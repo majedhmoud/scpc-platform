@@ -1,0 +1,20 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"scpc-content","layout":{"type":"constrained"}} -->
+<main class="wp-block-group scpc-content">
+	<!-- wp:html -->
+	<header class="scpc-intro alignwide">
+		<h1>أرشيف الفعاليات</h1>
+		<nav class="scpc-filters" aria-label="تصفية الفعاليات">
+			<a href="?type=all" data-scpc-filter="all">الكل</a>
+			<a href="?type=competition" data-scpc-filter="competition">مسابقات</a>
+			<a href="?type=workshop" data-scpc-filter="workshop">ورشات</a>
+		</nav>
+	</header>
+	<div class="scpc-archive alignwide" data-scpc-view="archive" aria-live="polite"><p>جاري تحميل الفعاليات…</p></div>
+	<noscript><p>فعّل JavaScript لعرض قائمة الفعاليات.</p></noscript>
+	<!-- /wp:html -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
